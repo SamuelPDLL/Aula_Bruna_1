@@ -1,0 +1,127 @@
+:root {
+  --bg:#ffffff;
+  --text:#222;
+  --accent:#007BFF; 
+  --muted:#666;
+  --container:1300px; 
+  --radius:12px;
+  --gap:1.5rem;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.45; }
+.container { max-width: var(--container); margin: 0 auto; padding: 2rem; }
+.header-inner, .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+
+.site-header { border-bottom: 1px solid #eee; background: #fff; position: sticky; top: 0; z-index: 60; }
+.site-header .logo img { height: 60px; width: auto; display: block; }
+.nav a { margin-left: 1rem; text-decoration: none; color: var(--text); transition: .2s; }
+.nav a:hover { color: var(--accent); }
+
+.nav .btn,
+.btn,
+.btn.large {
+  background: var(--accent);
+  color: #111;
+  padding: .6rem .9rem;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: .2s;
+  outline: none; 
+  box-shadow: none; 
+}
+.btn:hover,
+.nav .btn:hover { opacity: .9; }
+.btn:focus,
+.btn:active,
+.nav .btn:focus,
+.nav .btn:active { outline: none !important; box-shadow: none !important; }
+
+.nav-toggle { display: none; border: 0; background: transparent; font-size: 1.2rem; padding: .5rem; }
+
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+
+/* Cards Início e Serviços com borda azul e texto centralizado */
+.about .card,
+.services .card {
+  background: #fff;
+  border: 2px solid var(--accent);
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgba(20,20,20,0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.about .card h3,
+.services .card h3 { margin-bottom: 0.8rem; }
+.about .card p,
+.services .card p { margin: 0; color: var(--muted); }
+
+/* Portfólio sem borda */
+.portfolio-grid .card {
+  background: #fff;
+  border: none;
+  padding: 0;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(20,20,20,0.05);
+  overflow: hidden;
+  text-align: center;
+}
+
+.portfolio-grid img { width: 100%; height: 280px; object-fit: cover; border-radius: 10px; display: block; }
+
+.features { display: flex; gap: 1rem; list-style: none; padding: 0; margin: 1rem 0 0; }
+.features li { background: #fff; padding: .6rem .8rem; border-radius: 8px; border: 1px solid #f0f0f0; }
+
+#contatoForm {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+#contatoForm label {
+  display: flex;
+  flex-direction: column;
+  font-weight: 500;
+}
+#contatoForm input,
+#contatoForm textarea,
+#contatoForm button {
+  width: 100%;
+  padding: .6rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.form-msg { margin-top: .6rem; color: green; }
+
+.site-footer { border-top: 1px solid #eee; padding: 1rem 0; margin-top: 2rem; background: #fff; }
+.footer-inner p { margin: 0; color: var(--muted); }
+
+@media (max-width: 880px) {
+  .grid { grid-template-columns: 1fr; }
+  .portfolio-grid img { height: 200px; }
+  .nav { display: none; }
+  .nav-toggle { display: inline-block; }
+}
+
+.nav.active {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background: #fff;
+  padding: 1rem;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 220px;
+  border: 1px solid #eee;
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+} 

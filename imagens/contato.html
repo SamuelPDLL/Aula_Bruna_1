@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contato | Eletricall</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo"><img src="imag/logo_site_02.jpg" alt="Eletricall"></a>
+      <nav class="nav" id="mainNav">
+        <a href="index.html">Início</a>
+        <a href="servicos.html">Serviços</a>
+        <a href="portfolio.html">Portfólio</a>
+        <a href="contato.html" class="active">Contato</a>
+      </nav>
+      <button id="navToggle" class="nav-toggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="contato" class="contact container">
+      <h2>Contato</h2>
+      <form id="contatoForm">
+        <label>Nome<input type="text" name="nome" required></label>
+        <label>Telefone<input type="tel" name="telefone" required></label>
+        <label>Email<input type="email" name="email"></label>
+        <label>Mensagem<textarea name="mensagem" rows="4" required></textarea></label>
+        <button type="submit" class="btn">Enviar</button>
+        <p id="formMsg" class="form-msg"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="anoAtual"></span> Eletricall — Todos os direitos reservados.</p>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
